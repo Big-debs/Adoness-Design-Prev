@@ -1,0 +1,29 @@
+{
+  "redirects": [
+    {
+      "source": "/motion-editorial",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/motion-editorial/index.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/painted-futures/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/hanging-gallery/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/atelier/:path*",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
+}

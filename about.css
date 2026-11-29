@@ -1,0 +1,38 @@
+:root{--about-bg:#171317;--about-ink:#faf3ed;--about-muted:#dfd0d8;--about-accent:#f6a7cd;--about-line:#ffffff38;--about-serif:"Playfair Display",Georgia,serif}
+html[data-theme=light]{--about-bg:#faf6f2;--about-ink:#251d22;--about-muted:#523e4c;--about-accent:#962955;--about-line:#cdbec7}
+body.about-page{margin:0;background:var(--about-bg);color:var(--about-ink);font:1rem/1.6 "DM Sans",system-ui,sans-serif}
+.about-page *{box-sizing:border-box}
+.about-header,.about-shell,.about-footer{width:min(1100px,calc(100% - 2.1rem - env(safe-area-inset-left) - env(safe-area-inset-right)));margin-inline:auto}
+.about-header{min-height:65px;padding-top:env(safe-area-inset-top);display:flex;gap:1rem;align-items:center;justify-content:space-between}
+.about-header a,.about-text-link{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:.23em}
+.about-text-link{font-weight:650;color:var(--about-accent)}
+.about-page :focus-visible{outline:3px solid var(--about-accent);outline-offset:3px}
+html[data-theme=light] .about-brand .site-logo{content:url("/media/brand/adoness-designs-transparent.svg")}
+.about-section{border-top:1px solid var(--about-line);padding-block:clamp(1.9rem,5vw,4.7rem)}
+.about-spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.about-opening{grid-template-areas:"intro art" "origin art";row-gap:1rem;align-items:start}
+.about-intro{grid-area:intro;align-self:end}
+.about-origin{grid-area:origin}
+.about-art{grid-area:art;margin:0}
+.about-kicker{color:var(--about-accent);font-size:.86rem;font-weight:650;text-transform:uppercase;letter-spacing:.11em}
+.about-page h1,.about-page h2{margin:.3rem 0 .65rem;font:400 clamp(2.35rem,5.8vw,5rem)/1.04 var(--about-serif);letter-spacing:-.025em}
+.about-page h2{font-size:clamp(1.8rem,4vw,3.4rem)}
+.about-origin h2{margin-top:1.4rem}
+.about-page p{max-width:62ch;margin:.65rem 0;color:var(--about-muted)}
+.about-page .about-kicker{color:var(--about-accent)}
+.about-page .about-lead{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--about-ink)}
+.about-art-view img,.about-portrait{display:block;width:100%;height:auto}
+.about-art-view img{aspect-ratio:4/4.7;object-fit:contain;background:#eae6e8;border-radius:4px;animation:gallery-in .32s ease both}
+.about-art-views{touch-action:pan-y pinch-zoom}
+.about-art .view-picker{margin-top:.55rem}
+.about-founder .about-portrait{max-width:420px;border-radius:4px}
+.about-values{align-items:start}
+.about-footer{padding-block:1.1rem 1.7rem;border-top:1px solid var(--about-line)}
+@media(max-width:700px){
+  .about-spread{grid-template-columns:minmax(0,1fr);gap:1.2rem}
+  .about-opening{grid-template-areas:"intro" "art" "origin"}
+  .about-art{max-width:26rem}
+  .about-founder .about-portrait{max-width:22rem}
+  .about-header{min-height:57px}
+}
+@media(prefers-reduced-motion:reduce){.about-art-view img{animation:none}}

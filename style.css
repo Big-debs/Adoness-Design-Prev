@@ -310,3 +310,6 @@ dialog.menu-overlay :is(a,button),dialog.gallery-entrance button { cursor:pointe
 .piece-video-view video{display:block;width:100%;object-fit:contain;background:#161019;border-radius:4px}
 .piece-media#motion{scroll-margin-top:1rem}
 @media(max-width:700px){.piece-views{--piece-view-height:clamp(280px,108vw,410px)}}
+
+/* Availability is supporting information, not a second enquiry action. */
+.piece-availability{margin:.3rem 0 .5rem;color:#dccbd5;font-size:.9rem;line-height:1.4}

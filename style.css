@@ -297,3 +297,9 @@ dialog.menu-overlay :is(a,button),dialog.gallery-entrance button { cursor:pointe
  .hero-cta-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .hero-cta-row :is(.btn-primary,.btn-ghost){justify-content:center;text-align:center;padding-inline:.36rem}
 }
+
+/* Both layers use the same framing, so the still gives way to the film without a jump. */
+.entrance-poster,.entrance-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.entrance-poster{display:block}
+.rotating-stamp{overflow:hidden;pointer-events:none}
+@media(max-width:1040px){.rotating-stamp{right:0}}

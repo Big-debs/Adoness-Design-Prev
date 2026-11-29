@@ -75,7 +75,7 @@
       requestAnimationFrame(draw);
     });
   });
-  const stamp = document.querySelector('#rotatingStamp');
+  const stamp = document.querySelector('#rotatingStamp svg');
   let queued = false;
   const renderScroll = () => {
     queued = false;

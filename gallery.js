@@ -32,17 +32,30 @@
     return (direction, manual = true) => set(requested + direction, manual);
   };
 
+  function requestPhoto(image) {
+    if (!image) return;
+    image.loading='eager';
+    if (image.dataset.src) {
+      image.src=image.dataset.src;
+      delete image.dataset.src;
+    }
+  }
+
   function waitForPhoto(container) {
     const image=container?.querySelector('img');
-    if (!image || (image.complete && image.naturalWidth)) return;
-    // Start hidden images before selecting them, so a slow load cannot blank the stage.
-    image.loading='eager';
+    if (!image || (!image.dataset.src && image.complete && image.naturalWidth)) return;
     return new Promise(resolve=>{
-      if (image.complete) { resolve(!!image.naturalWidth); return; }
-      const end=()=>{ clearTimeout(timer); image.removeEventListener('load',end); image.removeEventListener('error',end); resolve(image.complete && !!image.naturalWidth); };
-      const timer=setTimeout(end,3500);
+      const end=()=>{
+        clearTimeout(timer);
+        image.removeEventListener('load',end);
+        image.removeEventListener('error',end);
+        resolve(!!image.naturalWidth);
+      };
+      const timer=setTimeout(end,8000);
       image.addEventListener('load',end,{once:true});
       image.addEventListener('error',end,{once:true});
+      requestPhoto(image);
+      if (image.complete && image.naturalWidth) end();
     });
   }
 
@@ -73,6 +86,7 @@
 
   const feature = document.querySelector('#featured');
   const stage = document.querySelector('.feature-stage');
+  const featurePhotos = all('[data-feature-photo]');
   const pause = document.querySelector('.feature-pause');
   const controls = document.querySelector('.feature-controls');
   if (!feature || !stage || !pause || !controls) return;
@@ -114,12 +128,16 @@
   function schedule() {
     clearTimeout(featureTimer); clearTimeout(headlineTimer);
     if (!running()) return;
-    if (artVisible && !hovered && !focussed && !touching) featureTimer=setTimeout(()=>step(1,false),4000);
+    if (artVisible && !hovered && !focussed && !touching) {
+      // Warm only the next slide, after entry and when the visitor can see the stage.
+      requestPhoto(featurePhotos[(activeSlide+1)%featurePhotos.length]?.querySelector('img'));
+      featureTimer=setTimeout(()=>step(1,false),4000);
+    }
     if (split.matches && titleVisible && !artVisible) headlineTimer=setTimeout(()=>{
       typePhrase((activePhrase+1)%phrases.length); schedule();
     },4000);
   }
-  const step=bind(all('[data-feature-step]'),[all('[data-feature-photo]'), all('[data-feature-title]')],(index,manual,changed)=>{
+  const step=bind(all('[data-feature-step]'),[featurePhotos, all('[data-feature-title]')],(index,manual,changed)=>{
     activeSlide=index;
     if (changed && (!split.matches || titleVisible)) typePhrase(index);
     schedule();

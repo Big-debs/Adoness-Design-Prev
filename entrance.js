@@ -4,7 +4,7 @@
   const surface = frame.querySelector('.entrance-film');
   const enter = frame.querySelector('#enterGallery');
   const toggle = frame.querySelector('#toggleEntranceMotion');
-  const replay = document.querySelector('#replayEntrance');
+  let replay;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 700px)');
   const key = 'adoness-gallery-entered-v1';
@@ -15,6 +15,7 @@
     if (!run || run.finished) return;
     run.finished = true;
     clearTimeout(run.wait);
+    clearTimeout(run.start);
     run.video?.pause();
     try { sessionStorage.setItem(key,'1'); } catch {}
     const hide = () => {
@@ -51,14 +52,32 @@
     const run = {manual};
     current = run;
     const name = narrow.matches ? 'portal-mobile-full' : 'portal-desktop-full';
-    surface.style.backgroundImage = 'url("/media/films/' + name + '.webp")';
+    const poster = document.createElement('img');
+    poster.alt = '';
+    poster.className = 'entrance-poster';
+    poster.fetchPriority = 'high';
+    surface.replaceChildren(poster);
+    poster.src = '/media/films/' + name + '.webp';
+    const logo = frame.querySelector('.portal-logo');
+    if (logo.dataset.src) { logo.src = logo.dataset.src; delete logo.dataset.src; }
     toggle.hidden = true;
     toggle.textContent = 'Pause animation';
     frame.hidden = false;
     frame.classList.add('visible');
     frame.showModal();
 
-    if (reduced.matches || navigator.connection?.saveData) return;
+    // Keep the button usable and paint the still before starting a heavier video request.
+    const start = () => {
+      clearTimeout(run.start);
+      if (current !== run || run.finished || run.video || reduced.matches || navigator.connection?.saveData) return;
+      playFilm(run, name);
+    };
+    run.start = setTimeout(start, 550);
+    if (poster.decode) poster.decode().then(start, start);
+    else poster.addEventListener('load',start,{once:true});
+  }
+
+  function playFilm(run, name) {
     const film = document.createElement('video');
     run.video = film;
     film.muted = true;
@@ -103,11 +122,17 @@
     event.preventDefault();
     finish(true);
   });
-  replay.hidden = false;
-  replay.addEventListener('click', () => open(true));
+  function bindReplay() {
+    replay = document.querySelector('#replayEntrance');
+    if (replay) { replay.hidden = false; replay.addEventListener('click', () => open(true)); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',bindReplay,{once:true});
+  else bindReplay();
   window.addEventListener('hashchange', () => { if (location.hash) finish(true); });
   reduced.addEventListener('change', () => { if (reduced.matches && current) keepStill(current); });
   let entered = false;
   try { entered = sessionStorage.getItem(key) === '1'; } catch {}
-  if (!entered) open();
+  // This script is inline, immediately after the dialog and before the gallery markup.
+  // Without JS the dialog stays hidden and the HTML gallery is still available.
+  if (!entered && !location.hash) open();
 })();

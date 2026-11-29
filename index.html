@@ -1189,16 +1189,155 @@
 <script>try { document.documentElement.dataset.theme = localStorage.getItem("adoness-editorial-theme") === "light" ? "light" : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }</script>
   <link rel="stylesheet" href="motion-editorial/themes.css">
   <script defer src="motion-editorial/preferences.js"></script>
-<meta property="og:title" content="Adoness Designs | Fabric Art Gallery"><meta property="og:description" content="Browse selected hand-painted fabric works."><meta property="og:image" content="https://www.adonessdesigns.com/media/catalogue/design-13-0.webp"><link rel="icon" type="image/png" href="/media/brand/adoness-icon.png" sizes="64x64"><link rel="stylesheet" href="/style.css?v=4a7b1d368e"><script src="/gallery.js?v=08e3908f45" defer></script><script src="/entrance.js?v=2d003cdbcd" defer></script><script src="/editorial.js?v=dc96857fe9" defer></script></head>
+<meta property="og:title" content="Adoness Designs | Fabric Art Gallery"><meta property="og:description" content="Browse selected hand-painted fabric works."><meta property="og:image" content="https://www.adonessdesigns.com/media/catalogue/design-13-0.webp"><link rel="icon" type="image/png" href="/media/brand/adoness-icon.png" sizes="64x64"><link rel="stylesheet" href="/style.css?v=89ddca86e9"><script src="/gallery.js?v=4cf7effeb4" defer></script><script src="/editorial.js?v=043cd451a8" defer></script></head>
 <body>
   <dialog id="galleryEntrance" class="gallery-entrance" aria-labelledby="entranceTitle" hidden>
     <div class="entrance-film" aria-hidden="true"></div>
     <div class="entrance-brand">
-      <img class="portal-logo" src="/media/brand/adoness-fabric-art-on-dark.svg" alt="Adoness Designs Fabric-Art Gallery" width="879" height="420">
+      <img class="portal-logo" data-src="/media/brand/adoness-fabric-art-on-dark.svg" alt="Adoness Designs Fabric-Art Gallery" width="879" height="420">
       <h2 id="entranceTitle">Art begins <em>with fabric.</em></h2>
       <div class="entrance-actions"><button type="button" id="enterGallery" autofocus>Enter the gallery</button><button type="button" id="toggleEntranceMotion" hidden>Pause animation</button></div>
     </div>
   </dialog>
+  <script>(() => {
+  const frame = document.querySelector('#galleryEntrance');
+  if (!frame || typeof frame.showModal !== 'function') return;
+  const surface = frame.querySelector('.entrance-film');
+  const enter = frame.querySelector('#enterGallery');
+  const toggle = frame.querySelector('#toggleEntranceMotion');
+  let replay;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = matchMedia('(max-width: 700px)');
+  const key = 'adoness-gallery-entered-v1';
+  let current;
+
+  function finish(instant = false) {
+    const run = current;
+    if (!run || run.finished) return;
+    run.finished = true;
+    clearTimeout(run.wait);
+    clearTimeout(run.start);
+    run.video?.pause();
+    try { sessionStorage.setItem(key,'1'); } catch {}
+    const hide = () => {
+      if (current !== run) return;
+      frame.close();
+      frame.hidden = true;
+      surface.replaceChildren();
+      current = undefined;
+      const anchor = run.manual ? replay : document.querySelector('.hero-title');
+      if (!run.manual) anchor?.setAttribute('tabindex', '-1');
+      anchor?.focus({preventScroll:true});
+    };
+    frame.classList.remove('visible');
+    if (instant || reduced.matches) hide();
+    else setTimeout(hide, 500);
+  }
+
+  function keepStill(run) {
+    if (current !== run || run.finished) return;
+    clearTimeout(run.wait);
+    if (run.video) {
+      run.video.pause();
+      run.video.remove();
+      run.video.removeAttribute('src');
+      run.video.load();
+      run.video = undefined;
+      if (document.activeElement === toggle) enter.focus();
+      toggle.hidden = true;
+    }
+  }
+
+  function open(manual = false) {
+    if (current || (!manual && location.hash)) return;
+    const run = {manual};
+    current = run;
+    const name = narrow.matches ? 'portal-mobile-full' : 'portal-desktop-full';
+    const poster = document.createElement('img');
+    poster.alt = '';
+    poster.className = 'entrance-poster';
+    poster.fetchPriority = 'high';
+    surface.replaceChildren(poster);
+    poster.src = '/media/films/' + name + '.webp';
+    const logo = frame.querySelector('.portal-logo');
+    if (logo.dataset.src) { logo.src = logo.dataset.src; delete logo.dataset.src; }
+    toggle.hidden = true;
+    toggle.textContent = 'Pause animation';
+    frame.hidden = false;
+    frame.classList.add('visible');
+    frame.showModal();
+
+    // Keep the button usable and paint the still before starting a heavier video request.
+    const start = () => {
+      clearTimeout(run.start);
+      if (current !== run || run.finished || run.video || reduced.matches || navigator.connection?.saveData) return;
+      playFilm(run, name);
+    };
+    run.start = setTimeout(start, 550);
+    if (poster.decode) poster.decode().then(start, start);
+    else poster.addEventListener('load',start,{once:true});
+  }
+
+  function playFilm(run, name) {
+    const film = document.createElement('video');
+    run.video = film;
+    film.muted = true;
+    film.defaultMuted = true;
+    film.playsInline = true;
+    film.loop = true;
+    film.preload = 'auto';
+    const valid = () => current === run && !run.finished && run.video === film;
+    const fallback = () => { if (valid()) keepStill(run); };
+    film.addEventListener('playing', () => {
+      if (!valid()) return;
+      clearTimeout(run.wait);
+      film.classList.add('playing');
+      toggle.hidden = false;
+      toggle.textContent = 'Pause animation';
+    });
+    film.addEventListener('waiting', () => {
+      if (!valid() || film.paused) return;
+      clearTimeout(run.wait);
+      run.wait = setTimeout(fallback, 1800);
+    });
+    film.addEventListener('error', fallback, {once:true});
+    run.wait = setTimeout(fallback, 1800);
+    surface.append(film);
+    film.src = '/media/films/' + name + '.mp4';
+    film.play().catch(fallback);
+  }
+
+  enter.addEventListener('click', () => finish());
+  toggle.addEventListener('click', () => {
+    const film = current?.video;
+    if (!film || current.finished) return;
+    if (film.paused) {
+      film.play().catch(() => { if (current?.video === film) keepStill(current); });
+    } else {
+      clearTimeout(current.wait);
+      film.pause();
+      toggle.textContent = 'Play animation';
+    }
+  });
+  frame.addEventListener('cancel', event => {
+    event.preventDefault();
+    finish(true);
+  });
+  function bindReplay() {
+    replay = document.querySelector('#replayEntrance');
+    if (replay) { replay.hidden = false; replay.addEventListener('click', () => open(true)); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',bindReplay,{once:true});
+  else bindReplay();
+  window.addEventListener('hashchange', () => { if (location.hash) finish(true); });
+  reduced.addEventListener('change', () => { if (reduced.matches && current) keepStill(current); });
+  let entered = false;
+  try { entered = sessionStorage.getItem(key) === '1'; } catch {}
+  // This script is inline, immediately after the dialog and before the gallery markup.
+  // Without JS the dialog stays hidden and the HTML gallery is still available.
+  if (!entered && !location.hash) open();
+})();
+</script>
 
   <!-- CUSTOM MAGNETIC CURSOR -->
   <div class="custom-cursor" id="customCursor" aria-hidden="true">
@@ -1277,7 +1416,7 @@
         </div>
 
         <section class="hero-webgl-frame" id="featured" aria-label="Featured pieces">
-          <div class="feature-stage" id="photoStage"><a data-feature-photo="0" href="/gallery/design-13/"  aria-label="View Ìyá Alájé"><img src="/media/catalogue/design-13-0.webp" width="814" height="1056" alt="Woman carrying fruit and a child on a pale blue bag" loading="eager" draggable="false" decoding="async" fetchpriority="high"></a><a data-feature-photo="1" href="/gallery/design-15/" hidden aria-label="View Design 15"><img src="/media/catalogue/design-15-0.webp" width="814" height="1056" alt="A cook surrounded by pots and food" loading="eager" draggable="false" decoding="async" fetchpriority="low"></a><a data-feature-photo="2" href="/gallery/design-16/" hidden aria-label="View Design 16"><img src="/media/catalogue/design-16-0.webp" width="814" height="1056" alt="A painted street with a figure dressed in red" loading="eager" draggable="false" decoding="async" fetchpriority="low"></a><a data-feature-photo="3" href="/gallery/design-18/" hidden aria-label="View Design 18"><img src="/media/catalogue/design-18-0.webp" width="814" height="1056" alt="Hair-braiding scene painted on the front" loading="eager" draggable="false" decoding="async" fetchpriority="low"></a></div>
+          <div class="feature-stage" id="photoStage"><a data-feature-photo="0" href="/gallery/design-13/"  aria-label="View Ìyá Alájé"><img src="/media/catalogue/design-13-0.webp" width="814" height="1056" alt="Woman carrying fruit and a child on a pale blue bag" loading="eager" draggable="false" decoding="async" fetchpriority="auto"></a><a data-feature-photo="1" href="/gallery/design-15/" hidden aria-label="View Design 15"><img data-src="/media/catalogue/design-15-0.webp" width="814" height="1056" alt="A cook surrounded by pots and food" loading="lazy" draggable="false" decoding="async" fetchpriority="low"></a><a data-feature-photo="2" href="/gallery/design-16/" hidden aria-label="View Design 16"><img data-src="/media/catalogue/design-16-0.webp" width="814" height="1056" alt="A painted street with a figure dressed in red" loading="lazy" draggable="false" decoding="async" fetchpriority="low"></a><a data-feature-photo="3" href="/gallery/design-18/" hidden aria-label="View Design 18"><img data-src="/media/catalogue/design-18-0.webp" width="814" height="1056" alt="Hair-braiding scene painted on the front" loading="lazy" draggable="false" decoding="async" fetchpriority="low"></a></div>
           <div class="feature-nav">
             <div class="feature-title"><a data-feature-title="0" href="/gallery/design-13/" >Ìyá Alájé <span>View piece</span></a><a data-feature-title="1" href="/gallery/design-15/" hidden>Design 15 <span>View piece</span></a><a data-feature-title="2" href="/gallery/design-16/" hidden>Design 16 <span>View piece</span></a><a data-feature-title="3" href="/gallery/design-18/" hidden>Design 18 <span>View piece</span></a></div>
             <div class="feature-controls" hidden><div class="feature-picker" aria-label="Choose a featured piece" role="group" hidden><button type="button" data-feature-step="0" aria-label="Show Ìyá Alájé" aria-pressed="true">01</button><button type="button" data-feature-step="1" aria-label="Show Design 15" aria-pressed="false">02</button><button type="button" data-feature-step="2" aria-label="Show Design 16" aria-pressed="false">03</button><button type="button" data-feature-step="3" aria-label="Show Design 18" aria-pressed="false">04</button></div>

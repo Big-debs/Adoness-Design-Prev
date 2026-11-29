@@ -16,7 +16,11 @@
         if (!available) { onChange?.(current,manual,false); return; }
       }
       current = next;
-      groups.forEach(group => group.forEach((item, index) => { item.hidden = index !== current; }));
+      groups.forEach(group => group.forEach((item, index) => {
+        const hide = index !== current;
+        if (hide && !item.hidden) item.querySelector('video')?.pause();
+        item.hidden = hide;
+      }));
       buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === current)));
       onChange?.(current,manual,true);
     };
@@ -64,7 +68,7 @@
     let start, suppress = 0;
     function done() { start = undefined; onTouch?.(false); }
     surface.addEventListener('touchstart', event => {
-      if (event.touches.length !== 1) { done(); return; }
+      if (event.touches.length !== 1 || event.target?.closest('video')) { done(); return; }
       const {clientX,clientY} = event.touches[0];
       start = [clientX,clientY]; onTouch?.(true);
     }, {passive:true});
@@ -83,6 +87,11 @@
     }, true);
   }
   bindSwipe(document.querySelector('[data-swipe-views]'), bind(all('[data-view-step]'), [all('[data-view-photo]')], null, waitForPhoto));
+  function openOldMotionLink() {
+    if (location.hash === '#motion') document.querySelector('[data-turntable-step]')?.click();
+  }
+  openOldMotionLink();
+  window.addEventListener('hashchange',openOldMotionLink);
 
   const feature = document.querySelector('#featured');
   const stage = document.querySelector('.feature-stage');

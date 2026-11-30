@@ -2,16 +2,33 @@
   const root = document.documentElement;
   const menu = document.querySelector('#menuOverlay');
   const open = document.querySelector('#menuOpenBtn');
+  const productsLink = document.querySelector('#productsQuickLink');
   if (menu && open) {
-    open.addEventListener('click', () => {
+    const products = menu.querySelector('.menu-products');
+    const launchMenu = (showProducts = false) => {
       if (menu.open) return;
+      if (products) products.open = showProducts;
       menu.showModal();
       open.setAttribute('aria-expanded', 'true');
+      productsLink?.setAttribute('aria-expanded', 'true');
       root.classList.add('gallery-menu-open');
-    });
+      if (showProducts) products?.querySelector('summary')?.focus({preventScroll:true});
+    };
+    open.addEventListener('click', () => launchMenu());
+    if (productsLink && products && typeof menu.showModal === 'function') {
+      productsLink.setAttribute('aria-controls', menu.id);
+      productsLink.setAttribute('aria-haspopup', 'dialog');
+      productsLink.setAttribute('aria-expanded', 'false');
+      productsLink.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        launchMenu(true);
+      });
+    }
     menu.querySelector('#menuCloseBtn')?.addEventListener('click', () => menu.close());
     menu.addEventListener('close', () => {
       open.setAttribute('aria-expanded', 'false');
+      productsLink?.setAttribute('aria-expanded', 'false');
       root.classList.remove('gallery-menu-open');
     });
     menu.querySelectorAll('[data-menu-link]').forEach(link => link.addEventListener('click', () => {

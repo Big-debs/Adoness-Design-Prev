@@ -6,7 +6,7 @@
   const toggle = frame.querySelector('#toggleEntranceMotion');
   let replay;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const narrow = matchMedia('(max-width: 700px)');
+  const mobile = matchMedia('(max-width: 767px), (max-width: 950px) and (hover: none) and (pointer: coarse)');
   let current;
 
   function finish(instant = false) {
@@ -44,10 +44,10 @@
   }
 
   function open(manual = false) {
-    if (current || (!manual && location.hash)) return;
+    if (mobile.matches || current || (!manual && location.hash)) return;
     const run = {manual};
     current = run;
-    const name = narrow.matches ? 'portal-mobile-full' : 'portal-desktop-full';
+    const name = 'portal-desktop-full';
     const poster = document.createElement('img');
     poster.alt = '';
     poster.className = 'entrance-poster';
@@ -118,11 +118,15 @@
   });
   function bindReplay() {
     replay = document.querySelector('#replayEntrance');
-    if (replay) { replay.hidden = false; replay.addEventListener('click', () => open(true)); }
+    if (replay) { replay.hidden = mobile.matches; replay.addEventListener('click', () => open(true)); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',bindReplay,{once:true});
   else bindReplay();
   window.addEventListener('hashchange', () => { if (location.hash) finish(true); });
   reduced.addEventListener('change', () => { if (reduced.matches && current) keepStill(current); });
+  mobile.addEventListener('change', () => {
+    if (replay) replay.hidden = mobile.matches;
+    if (mobile.matches) finish(true);
+  });
   if (!location.hash) open();
 })();

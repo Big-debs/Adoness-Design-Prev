@@ -1223,7 +1223,27 @@
 <script>try { document.documentElement.dataset.theme = localStorage.getItem("adoness-editorial-theme") === "light" ? "light" : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }</script>
   <link rel="stylesheet" href="motion-editorial/themes.css">
   <script defer src="motion-editorial/preferences.js"></script>
-<meta property="og:title" content="Adoness Designs | Fabric Art Gallery"><meta property="og:description" content="Browse selected hand-painted fabric works."><meta property="og:image" content="https://raw.githubusercontent.com/Big-debs/Adoness-Design-Prev/main/media/share/index.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Adoness Designs | Fabric Art Gallery"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://raw.githubusercontent.com/Big-debs/Adoness-Design-Prev/main/media/share/index.jpg"><link rel="icon" type="image/png" href="/media/brand/adoness-icon.png" sizes="64x64"><link rel="stylesheet" href="style.css?v=916eee62ed"><script src="/gallery.js?v=430f9a34cb" defer></script><script src="/editorial.js?v=043cd451a8" defer></script><style>
+<meta property="og:title" content="Adoness Designs | Fabric Art Gallery"><meta property="og:description" content="Browse selected hand-painted fabric works."><meta property="og:image" content="https://raw.githubusercontent.com/Big-debs/Adoness-Design-Prev/main/media/share/index.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Adoness Designs | Fabric Art Gallery"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://raw.githubusercontent.com/Big-debs/Adoness-Design-Prev/main/media/share/index.jpg"><link rel="icon" type="image/png" href="/media/brand/adoness-icon.png" sizes="64x64"><link rel="stylesheet" href="style.css?v=916eee62ed"><script src="/gallery.js?v=430f9a34cb" defer></script><script src="/editorial.js?v=header-nav-1" defer></script><style>
+
+/* Header shortcuts stay visible without opening the full menu. */
+.hud-header:has(.hud-nav){background:var(--bg);border-bottom:1px solid var(--paper-faint)}
+.hud-nav{display:flex;align-items:center;justify-content:center;gap:clamp(.7rem,1.7vw,1.7rem)}
+.hud-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;font-weight:650;font-size:.88rem;white-space:nowrap}
+.hud-nav a:hover{text-decoration:underline;text-underline-offset:.25em}
+.hud-nav a:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media(max-width:860px){
+ .hud-inner{display:grid;grid-template-columns:1fr auto;gap:.12rem .5rem}
+ .hud-inner .brand-lockup{grid-column:1;grid-row:1;justify-self:start}
+ .hud-inner .hud-controls{grid-column:2;grid-row:1}
+ .hud-nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--paper-faint)}
+ .hud-nav a{font-size:clamp(.73rem,3.3vw,.85rem)}
+ .hud-nav .hud-wide,.hud-nav .hud-desktop-link{display:none}
+ #archive,#craft,#signal,#portfolio,#academy,#behind-the-piece,#client-reviews {scroll-margin-top:calc(7.35rem + env(safe-area-inset-top))}
+}
+@media(max-width:700px){
+ .hero-section{padding-top:calc(7.55rem + env(safe-area-inset-top))}
+}
+
 .makeover-case{min-width:0}.makeover-case figure{margin:0}.makeover-case img{display:block;width:100%;height:auto}.makeover-case figcaption{font-size:.85rem;margin:.65rem 0 1.2rem}.makeover-case summary{cursor:pointer;text-decoration:underline;text-underline-offset:.25em}.makeover-case video{display:block;max-height:72vh;width:100%;margin-top:1rem;background:black}
 
 .home-reviews{padding:clamp(1.5rem,3.5vw,3rem) 0 0;scroll-margin-top:6rem}
@@ -1246,7 +1266,7 @@
       <div class="entrance-actions"><button type="button" id="enterGallery" autofocus>Enter the gallery</button><button type="button" id="toggleEntranceMotion" hidden>Pause animation</button></div>
     </div>
   </dialog>
-  <script src="entrance.js?v=2"></script>
+  <script src="entrance.js?v=3"></script>
 
   <!-- CUSTOM MAGNETIC CURSOR -->
   <div class="custom-cursor" id="customCursor" aria-hidden="true">
@@ -1265,6 +1285,15 @@
       <a href="#index" class="brand-lockup" data-cursor="INDEX">
         <img class="site-logo" src="/media/brand/adoness-designs-on-dark.svg" alt="Adoness Designs" width="520" height="210">
       </a>
+
+      <nav class="hud-nav" aria-label="Quick navigation">
+        <a href="/collections/iya-alaje/" id="productsQuickLink">Products</a>
+        <a href="#craft"><span class="hud-wide">Fabric </span>Makeover</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="/about.html">About</a>
+        <a href="#academy">Academy</a>
+        <a href="#signal" class="hud-desktop-link">Contact</a>
+      </nav>
 
       <div class="hud-controls">
         <button type="button" class="hud-pill" id="themeToggle" aria-label="Light theme" aria-pressed="false">Light</button>

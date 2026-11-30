@@ -398,6 +398,39 @@
       line-height: 1.05;
     }
 
+
+    #menuOverlay {overflow-y:auto;overscroll-behavior:contain}
+    #menuOverlay .menu-overlay-top,#menuOverlay .menu-nav-list,#menuOverlay .menu-overlay-foot {flex-shrink:0}
+    .menu-overlay .menu-nav-list {min-width:0}
+    .menu-products summary {cursor:pointer;list-style:none;justify-content:space-between;align-items:center}
+    .menu-products summary::-webkit-details-marker {display:none}
+    .menu-products summary::after {content:"+";font:1.45rem var(--mono)}
+    .menu-products[open] summary::after {content:"−"}
+    .menu-product-groups {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.5rem;padding:1rem 0 1.2rem}
+    .menu-product-groups h2,.menu-product-groups h3,.menu-product-groups p {margin:0}
+    .menu-product-groups h2 {font:400 1.12rem/1.2 var(--serif)}
+    .menu-product-groups h3,.menu-product-groups p {font-size:.84rem}
+    .menu-product-groups p {color:var(--paper-dim);margin-top:.35rem}
+    .menu-bags {border-inline-start:1px solid var(--paper-faint);padding-inline-start:.8rem;margin-top:.55rem}
+    .menu-bags a,.menu-designer {display:inline-block;padding:.55em 0;text-decoration:underline;text-underline-offset:.2em;line-height:1.35}
+    .menu-about {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--paper-faint)}
+    .menu-about .menu-nav-item {border-bottom:0}
+    .menu-designer {font-size:.88rem;white-space:nowrap}
+    .menu-nav-list a:focus-visible,.menu-products summary:focus-visible {outline:2px solid var(--pink);outline-offset:3px}
+    #portfolio,#academy {scroll-margin-top:6rem}
+    .browse-section {padding:clamp(1.75rem,4vw,3rem) 0}
+    .browse-section .container {border-top:1px solid var(--paper-faint);padding-top:clamp(1rem,3vw,2rem)}
+    .browse-section h2 {font:400 clamp(1.9rem,4vw,3.35rem)/1.1 var(--serif);margin:.35rem 0 .5rem}
+    .browse-section p {margin:0 0 .75rem;max-width:42rem}
+    .browse-links {display:flex;flex-wrap:wrap;gap:.6rem 1.5rem}
+    .browse-links a {display:inline-block;padding:.45em 0;text-decoration:underline;text-underline-offset:.24em}
+    @media(max-width:560px) {
+      .menu-overlay .menu-nav-title {font-size:clamp(1.6rem,7.8vw,2.25rem)}
+      .menu-overlay .menu-nav-list {gap:.32rem}
+      .menu-product-groups {gap:.9rem 1rem}
+      .menu-product-groups section:first-child {grid-column:1/-1}
+    }
+
     .menu-overlay-foot {
       display: flex;
       flex-wrap: wrap;
@@ -1246,24 +1279,27 @@
       <button type="button" class="hud-pill" id="menuCloseBtn" data-cursor="CLOSE">CLOSE</button>
     </div>
 
-    <nav class="menu-nav-list" aria-label="Gallery navigation">
-      <a href="#index" class="menu-nav-item" data-menu-link>
-        <span class="menu-nav-title">Home</span>
-      </a>
-      <a href="/collections/iya-alaje/" class="menu-nav-item"><span class="menu-nav-title">Mixi Tote collection</span></a>
-      <a href="#archive" class="menu-nav-item" data-menu-link>
-        <span class="menu-nav-title">Selected Work</span>
-      </a>
-      <a href="#behind-the-piece" class="menu-nav-item" data-menu-link>
-        <span class="menu-nav-title">Behind the Piece</span>
-      </a>
-      <a href="#craft" class="menu-nav-item" data-menu-link>
-        <span class="menu-nav-title">Fabric Makeover</span>
-      </a>
-      <a href="/about.html" class="menu-nav-item"><span class="menu-nav-title">About the gallery</span></a>
-      <a href="#signal" class="menu-nav-item" data-menu-link>
-        <span class="menu-nav-title">Enquiries</span>
-      </a>
+    <nav class="menu-nav-list" aria-label="Main navigation">
+      <a href="#index" class="menu-nav-item" data-menu-link><span class="menu-nav-title">Home</span></a>
+      <details class="menu-products">
+        <summary class="menu-nav-item"><span class="menu-nav-title">Products</span></summary>
+        <div class="menu-product-groups">
+          <section aria-labelledby="menu-fashion"><h2 id="menu-fashion">Fashion</h2>
+            <div class="menu-bags"><h3>Bags</h3><a href="/collections/iya-alaje/">Ìyá Alájé 2: Mixi Tote Bag Collection <span aria-hidden="true">↗</span></a></div>
+            <p>Clothes · Jewellart <span>(not listed yet)</span></p><p>Shoes <span>(coming soon)</span></p>
+          </section>
+          <section aria-labelledby="menu-homewares"><h2 id="menu-homewares">Fabric Homewares</h2><p>Coming soon</p></section>
+          <section aria-labelledby="menu-gifts"><h2 id="menu-gifts">Gifts &amp; Souvenirs</h2><p>Not listed yet</p></section>
+          <section aria-labelledby="menu-art"><h2 id="menu-art">Wall Art &amp; Home Décor</h2><p>Not listed yet</p></section>
+        </div>
+      </details>
+      <a href="#craft" class="menu-nav-item" data-menu-link><span class="menu-nav-title">Fabric Makeover</span></a>
+      <a href="#portfolio" class="menu-nav-item" data-menu-link><span class="menu-nav-title">Portfolio</span></a>
+      <div class="menu-about">
+        <a href="/about.html" class="menu-nav-item"><span class="menu-nav-title">About</span></a>
+        <a href="/about.html#the-designer" class="menu-designer">The Designer <span aria-hidden="true">↗</span></a>
+      </div>
+      <a href="#signal" class="menu-nav-item" data-menu-link><span class="menu-nav-title">Contact</span></a>
     </nav>
 
     <div class="menu-overlay-foot">
@@ -1339,6 +1375,19 @@
   </div>
 </section>
 <section class="collection" id="archive"><div class="container"><p class="index-tag">THE COLLECTION</p><h2>Selected works</h2><div class="collection-grid"><article class="collection-card" data-editorial-reveal><a href="/gallery/design-13/" aria-label="View Ìyá Alájé, In stock"><img src="/media/catalogue/design-13-0.webp" width="814" height="1056" alt="Woman carrying fruit and a child on a pale blue bag" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/design-15/" aria-label="View Design 15, In stock"><img src="/media/catalogue/design-15-0.webp" width="814" height="1056" alt="A cook surrounded by pots and food" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/design-16/" aria-label="View Design 16, In stock"><img src="/media/catalogue/design-16-0.webp" width="814" height="1056" alt="A painted street with a figure dressed in red" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/design-18/" aria-label="View Design 18, Availability on request"><img src="/media/catalogue/design-18-0.webp" width="814" height="1056" alt="Hair-braiding scene painted on the front" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/design-11/" aria-label="View Design 11, Available"><img src="/media/catalogue/design-11-0.webp" width="814" height="1056" alt="Portrait with a gold headwrap and pink flowers" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/design-12/" aria-label="View Design 12, Sold"><img src="/media/catalogue/design-12-0.webp" width="814" height="1056" alt="Portrait on speckled blue with a curved wooden handle" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/spiral-tote/" aria-label="View Transitions, Availability on request"><img src="/media/catalogue/spiral-tote-0.webp" width="1080" height="1080" alt="Transitions tote standing upright" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/pastel-clasp-bag/" aria-label="View Pastel clasp bag, Availability on request"><img src="/media/catalogue/pastel-clasp-bag-0.webp" width="1080" height="1080" alt="Gathered fabric and gold-tone clasp" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/pink-handled-map-bags/" aria-label="View Pink-handled map bags, Availability on request"><img src="/media/catalogue/pink-handled-map-bags-0.webp" width="1063" height="1080" alt="Group of painted map bags with pink handles" loading="lazy" ></a></article></div></div></section>
+    <section class="browse-section" id="portfolio" aria-labelledby="portfolio-heading">
+      <div class="container">
+        <span class="index-tag">PAST &amp; COMMISSIONED WORK</span>
+        <h2 id="portfolio-heading">Portfolio</h2>
+        <p>Explore a sold piece from the gallery and a hand-painted aso-oke commission.</p>
+        <div class="browse-links">
+          <a href="/gallery/design-12/">Design 12 · Sold</a>
+          <a href="#craft">Floral aso-oke commission</a>
+          <a href="#archive">Browse Selected Works</a>
+        </div>
+      </div>
+    </section>
+
     <section id="craft" class="tactile-band">
       <div class="container craft-grid">
         <div>
@@ -1378,13 +1427,23 @@
       </div>
     </section>
 
+    <section class="browse-section" id="academy" aria-labelledby="academy-heading">
+      <div class="container">
+        <span class="index-tag">LEARN WITH ADONESS</span>
+        <h2 id="academy-heading">Fabric Art Online Academy</h2>
+        <p>Interested in learning fabric art? Contact the studio for training details.</p>
+        <div class="browse-links"><a href="https://wa.me/2348035718233?text=Hi%20Adoness%20Designs%21%20I%27d%20like%20to%20enquire%20about%20Fabric%20Art%20Online%20Academy%20training.">Ask about training on WhatsApp</a></div>
+      </div>
+    </section>
+
     <footer>
       <div class="container footer-inner">
         <span>&copy; 2026 ADONESS™ DESIGNS — FABRIC ART GALLERY.</span>
         <button type="button" class="entrance-replay" id="replayEntrance" hidden>Replay gallery intro</button>
         <div class="footer-links">
           <a href="#index">HOME</a>
-          <a href="#archive">SELECTED WORK</a>
+          <a href="#portfolio">PORTFOLIO</a>
+          <a href="#academy">ACADEMY</a>
           <a href="#craft">FABRIC MAKEOVER</a>
           <a href="/about.html">ABOUT</a>
           <a href="https://instagram.com/adonessdesigns" target="_blank" rel="noreferrer">@ADONESSDESIGNS</a>

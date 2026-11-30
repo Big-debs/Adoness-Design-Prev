@@ -7,17 +7,14 @@
   let replay;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 700px)');
-  const key = 'adoness-gallery-entered-v1';
   let current;
 
   function finish(instant = false) {
     const run = current;
     if (!run || run.finished) return;
     run.finished = true;
-    clearTimeout(run.wait);
     clearTimeout(run.start);
     run.video?.pause();
-    try { sessionStorage.setItem(key,'1'); } catch {}
     const hide = () => {
       if (current !== run) return;
       frame.close();
@@ -35,7 +32,6 @@
 
   function keepStill(run) {
     if (current !== run || run.finished) return;
-    clearTimeout(run.wait);
     if (run.video) {
       run.video.pause();
       run.video.remove();
@@ -57,7 +53,7 @@
     poster.className = 'entrance-poster';
     poster.fetchPriority = 'high';
     surface.replaceChildren(poster);
-    poster.src = '/media/films/' + name + '.webp';
+    poster.src = 'media/films/' + name + '.webp';
     const logo = frame.querySelector('.portal-logo');
     if (logo.dataset.src) { logo.src = logo.dataset.src; delete logo.dataset.src; }
     toggle.hidden = true;
@@ -83,27 +79,26 @@
     film.muted = true;
     film.defaultMuted = true;
     film.playsInline = true;
+    film.autoplay = true;
     film.loop = true;
     film.preload = 'auto';
     const valid = () => current === run && !run.finished && run.video === film;
     const fallback = () => { if (valid()) keepStill(run); };
     film.addEventListener('playing', () => {
       if (!valid()) return;
-      clearTimeout(run.wait);
-      film.classList.add('playing');
+        film.classList.add('playing');
       toggle.hidden = false;
       toggle.textContent = 'Pause animation';
     });
-    film.addEventListener('waiting', () => {
-      if (!valid() || film.paused) return;
-      clearTimeout(run.wait);
-      run.wait = setTimeout(fallback, 1800);
-    });
     film.addEventListener('error', fallback, {once:true});
-    run.wait = setTimeout(fallback, 1800);
+    const offerPlay = () => {
+      if (!valid()) return;
+      toggle.hidden = false;
+      toggle.textContent = 'Play animation';
+    };
     surface.append(film);
-    film.src = '/media/films/' + name + '.mp4';
-    film.play().catch(fallback);
+    film.src = 'media/films/' + name + '.mp4';
+    film.play().catch(offerPlay);
   }
 
   enter.addEventListener('click', () => finish());
@@ -113,7 +108,6 @@
     if (film.paused) {
       film.play().catch(() => { if (current?.video === film) keepStill(current); });
     } else {
-      clearTimeout(current.wait);
       film.pause();
       toggle.textContent = 'Play animation';
     }
@@ -130,9 +124,5 @@
   else bindReplay();
   window.addEventListener('hashchange', () => { if (location.hash) finish(true); });
   reduced.addEventListener('change', () => { if (reduced.matches && current) keepStill(current); });
-  let entered = false;
-  try { entered = sessionStorage.getItem(key) === '1'; } catch {}
-  // This script is inline, immediately after the dialog and before the gallery markup.
-  // Without JS the dialog stays hidden and the HTML gallery is still available.
-  if (!entered && !location.hash) open();
+  if (!location.hash) open();
 })();

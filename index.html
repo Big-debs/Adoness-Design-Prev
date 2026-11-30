@@ -1244,7 +1244,7 @@
  .hero-section{padding-top:calc(7.55rem + env(safe-area-inset-top))}
 }
 
-.makeover-case{min-width:0}.makeover-case figure{margin:0}.makeover-case img{display:block;width:100%;height:auto}.makeover-case figcaption{font-size:.85rem;margin:.65rem 0 1.2rem}.makeover-case summary{cursor:pointer;text-decoration:underline;text-underline-offset:.25em}.makeover-case video{display:block;max-height:72vh;width:100%;margin-top:1rem;background:black}
+.makeover-case{min-width:0}.makeover-case figure{margin:0}.makeover-case picture{display:block}.makeover-case img{display:block;width:100%;height:auto}.makeover-case figcaption{font-size:.85rem;margin:.65rem 0 1.2rem}.makeover-case summary{cursor:pointer;text-decoration:underline;text-underline-offset:.25em}.makeover-case video{display:block;max-height:72vh;width:100%;margin-top:1rem;background:black}
 
 .home-reviews{padding:clamp(1.5rem,3.5vw,3rem) 0 0;scroll-margin-top:6rem}
 .home-reviews-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding:clamp(1.15rem,3vw,2.25rem) 0;border-block:1px solid var(--paper-faint)}
@@ -1437,7 +1437,14 @@
           <a class="btn-ghost" style="color:var(--ink)" href="https://wa.me/2348035718233?text=Hello%20Adoness%2C%20I%27d%20like%20to%20enquire%20about%20a%20Fabric%20Makeover.">Enquire about a fabric makeover</a>
         </div>
         <div class="makeover-case">
-          <figure><img src="media/makeover/floral-dress.jpg" width="1170" height="1170" loading="lazy" alt="The burgundy dress before painting on the left and covered in hand-painted flowers on the right"><figcaption>Before and after · Hand-painted aso-oke</figcaption></figure>
+          <figure>
+            <a href="/media/makeover/floral-dress.jpg" aria-label="Open the full-size before and after photo">
+              <picture><source media="(max-width: 700px)" srcset="/media/makeover/floral-dress-mobile.jpg">
+                <img src="/media/makeover/floral-dress.jpg" width="1170" height="1170" decoding="async" fetchpriority="low" alt="The burgundy dress before painting on the left and covered in hand-painted flowers on the right">
+              </picture>
+            </a>
+            <figcaption>Before and after · Hand-painted aso-oke</figcaption>
+          </figure>
           <details><summary>Watch Bidemi paint the dress · 5:41</summary>
             <video controls playsinline preload="none" aria-label="Bidemi paints the floral aso-oke dress" src="media/makeover/floral-process.mp4"></video>
           </details>

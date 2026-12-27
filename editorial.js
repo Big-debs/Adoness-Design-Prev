@@ -51,7 +51,7 @@
       [...document.querySelectorAll('[data-sample="' + kind + '"]')]
     );
     const pick = list => list[Math.floor(Math.random() * list.length)];
-    function refresh(initial = false) {
+    function selection(initial = false) {
       const previous = new Set(initial ? [] : [...grid.querySelectorAll('a')].map(link => link.href));
       const pools = groups.map(group => group.filter(link => !previous.has(link.href)));
       const chosen = pools.map(pick);
@@ -65,30 +65,53 @@
         const anchor = document.createElement('a');
         anchor.href = link.href;
         const image = new Image();
-        image.loading = 'lazy';
+        image.loading = initial ? 'lazy' : 'eager';
+        image.decoding = 'async';
+        image.fetchPriority = 'low';
         image.alt = '';
-        image.src = link.dataset.photo;
+        if (initial) image.dataset.preview = link.dataset.photo;
+        else image.src = link.dataset.photo;
         const label = document.createElement('span');
         label.textContent = link.textContent;
         anchor.append(image, label);
         article.append(anchor);
         cards.push(article);
       }
-      grid.replaceChildren(...cards);
+      return cards;
+    }
+    let next;
+    function prepare() {
+      if (!next) next = selection();
+    }
+    function refresh() {
+      prepare();
+      grid.replaceChildren(...next);
+      next = null;
     }
     let paused = reduce.matches;
-    let timer;
+    let timer, warmup;
     let visible = false;
     function schedule() {
       clearTimeout(timer);
+      clearTimeout(warmup);
       pause.textContent = paused ? 'Resume rotation' : 'Pause rotation';
       if (paused || !visible || document.hidden) return;
+      if (!navigator.connection?.saveData) warmup = setTimeout(prepare, 9000);
       timer = setTimeout(() => {
         if (!grid.matches(':hover, :focus-within')) refresh();
         schedule();
       }, 15000);
     }
-    refresh(true);
+    grid.replaceChildren(...selection(true));
+    const previews = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      previews.disconnect();
+      for (const img of grid.querySelectorAll('[data-preview]')) {
+        img.src = img.dataset.preview;
+        delete img.dataset.preview;
+      }
+    }, {rootMargin: '650px 0px'});
+    previews.observe(grid);
     shuffle.hidden = pause.hidden = false;
     shuffle.addEventListener('click', () => { refresh(); schedule(); });
     pause.addEventListener('click', () => { paused = !paused; schedule(); });

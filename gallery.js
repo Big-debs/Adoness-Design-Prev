@@ -139,7 +139,14 @@
     if (!running()) return;
     if (artVisible && !hovered && !focussed && !touching) {
       // Warm only the next slide, after entry and when the visitor can see the stage.
-      requestPhoto(featurePhotos[(activeSlide+1)%featurePhotos.length]?.querySelector('img'));
+      const index = activeSlide;
+      const warm = () => {
+        if (activeSlide === index && running() && artVisible && !navigator.connection?.saveData)
+          requestPhoto(featurePhotos[(index+1)%featurePhotos.length]?.querySelector('img'));
+      };
+      const current = featurePhotos[index]?.querySelector('img');
+      if (current && !current.complete) current.addEventListener('load', warm, {once:true});
+      else warm();
       featureTimer=setTimeout(()=>step(1,false),4000);
     }
     if (split.matches && titleVisible && !artVisible) headlineTimer=setTimeout(()=>{

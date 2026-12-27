@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="preload" as="image" href="/media/catalogue/design-13-0.webp" fetchpriority="high">
   <title>Adoness Designs | Fabric Art Gallery</title>
   <meta name="description" content="Adoness Designs is a fabric art gallery creating pieces from hand-painted fabric and giving customers’ own fabrics a new form.">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1578,7 +1579,7 @@ dialog.menu-overlay :is(a,button),dialog.gallery-entrance button { cursor:pointe
 #archive .collection-card img {width:100%;height:auto;aspect-ratio:1;object-fit:contain}
 #archive .collection-card span {min-height:4.2em;overflow-wrap:anywhere}
 #archive .collection-card {align-self:stretch}
-</style><script src="/gallery.js?v=430f9a34cb" defer></script><script src="/editorial.js?v=shop-speed-3" defer></script><style>
+</style><script src="/gallery.js?v=photo-priority-1" defer></script><script src="/editorial.js?v=shop-speed-3" defer></script><style>
 
 /* Header shortcuts stay visible without opening the full menu. */
 .hud-header:has(.hud-nav){background:var(--bg);border-bottom:1px solid var(--paper-faint)}
@@ -1611,7 +1612,7 @@ dialog.menu-overlay :is(a,button),dialog.gallery-entrance button { cursor:pointe
 .home-reviews-link:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
 .home-reviews + .collection{padding-top:clamp(2.6rem,5vw,4.75rem)}
 @media(max-width:560px){.home-reviews-inner{flex-direction:column;align-items:flex-start;gap:.35rem}}
-</style></head>
+</style><style>img[data-photo-url]{visibility:hidden}</style><noscript><style>img[data-photo-url]{display:none!important}</style></noscript></head>
 <body>
   <dialog id="galleryEntrance" class="gallery-entrance" aria-labelledby="entranceTitle" hidden>
     <div class="entrance-film" aria-hidden="true"></div>
@@ -1779,7 +1780,7 @@ dialog.menu-overlay :is(a,button),dialog.gallery-entrance button { cursor:pointe
       <h2 id="home-story-heading">Ìyá Alájé</h2>
     </div>
     <div class="home-story-screen">
-      <video controls playsinline preload="none" poster="/media/films/design-13-reveal-mix.webp" width="576" height="1024" aria-label="Ìyá Alájé">
+      <video controls playsinline preload="none" data-poster="/media/films/design-13-reveal-mix.webp" width="576" height="1024" aria-label="Ìyá Alájé">
         <source src="/media/films/design-13-reveal-mix.mp4" type="video/mp4">
         <a href="/media/films/design-13-reveal-mix.mp4">Watch Ìyá Alájé</a>
       </video>
@@ -1832,9 +1833,11 @@ dialog.menu-overlay :is(a,button),dialog.gallery-entrance button { cursor:pointe
         <div class="makeover-case">
           <figure>
             <a href="/media/makeover/floral-dress.jpg" aria-label="Open the full-size before and after photo">
-              <picture><source media="(max-width: 700px)" srcset="/media/makeover/floral-dress-mobile.jpg">
+              <picture><source media="(max-width: 700px)" data-set="/media/makeover/floral-dress-mobile.jpg">
+                <img style="aspect-ratio:1170/1170" loading="lazy" data-photo-url="/media/makeover/floral-dress.jpg" width="1170" height="1170" decoding="async" fetchpriority="low" alt="The burgundy dress before painting on the left and covered in hand-painted flowers on the right">
+              </picture><noscript><picture><source media="(max-width: 700px)" srcset="/media/makeover/floral-dress-mobile.jpg">
                 <img loading="lazy" src="/media/makeover/floral-dress.jpg" width="1170" height="1170" decoding="async" fetchpriority="low" alt="The burgundy dress before painting on the left and covered in hand-painted flowers on the right">
-              </picture>
+              </picture></noscript>
             </a>
             <figcaption>Before and after · Hand-painted aso-oke</figcaption>
           </figure>
@@ -1891,5 +1894,44 @@ dialog.menu-overlay :is(a,button),dialog.gallery-entrance button { cursor:pointe
     </footer>
   </div>
 
+<script>
+(() => {
+  function show(el) {
+    if (el.dataset.poster) {
+      el.poster = el.dataset.poster;
+      delete el.dataset.poster;
+      return;
+    }
+    const source = el.parentElement.querySelector('source[data-set]');
+    if (source) source.srcset = source.dataset.set;
+    el.loading = 'eager';
+    el.src = el.dataset.photoUrl;
+    delete el.dataset.photoUrl;
+  }
+  const images = document.querySelectorAll('[data-photo-url],video[data-poster]');
+  if (!('IntersectionObserver' in window)) return images.forEach(show);
+  let observer;
+  function watch(margin) {
+    observer?.disconnect();
+    observer = new IntersectionObserver(entries => {
+    for (const item of entries) if (item.isIntersecting && (item.target.dataset.photoUrl || item.target.dataset.poster)) {
+      observer.unobserve(item.target);
+      show(item.target);
+    }
+    }, {rootMargin: margin + 'px 0px'});
+    for (const img of images) if (img.dataset.photoUrl || img.dataset.poster) observer.observe(img);
+  }
+  watch(0);
+  const first = Array.from(document.querySelectorAll('img[fetchpriority="high"]'));
+  Promise.race([
+    Promise.all(first.map(img => img.decode ? img.decode().catch(() => {}) : null)),
+    new Promise(resolve => setTimeout(resolve, 1800))
+  ]).then(() => watch(navigator.connection?.saveData ? 100 : 440));
+  addEventListener('beforeprint', () => {
+    observer.disconnect();
+    document.querySelectorAll('[data-photo-url],video[data-poster]').forEach(show);
+  });
+})();
+</script>
 </body>
 </html>

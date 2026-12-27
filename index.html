@@ -409,19 +409,27 @@
     .menu-products summary {cursor:pointer;list-style:none;justify-content:space-between;align-items:center}
     .menu-products summary::-webkit-details-marker {display:none}
     .menu-products summary::after {content:"+";font:1.45rem var(--mono)}
-    .menu-products[open] summary::after {content:"−"}
-    .menu-product-groups {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.5rem;padding:1rem 0 1.2rem}
-    .menu-product-groups h2,.menu-product-groups h3,.menu-product-groups p {margin:0}
-    .menu-product-groups h2 {font:400 1.12rem/1.2 var(--serif)}
-    .menu-product-groups h3,.menu-product-groups p {font-size:.84rem}
-    .menu-product-groups p {color:var(--paper-dim);margin-top:.35rem}
-    .menu-product-lines {margin:.4rem 0 0;padding-inline-start:1.1em;font-size:.84rem;line-height:1.42}
-    .menu-bags {border-inline-start:1px solid var(--paper-faint);padding-inline-start:.8rem;margin-top:.55rem}
-    .menu-bags a{width:fit-content}.menu-bags a,.menu-designer {display:inline-block;padding:.55em 0;text-decoration:underline;text-underline-offset:.2em;line-height:1.35}
+    .menu-products details[open] > summary::after,
+    .menu-products[open] > summary::after {content:"−"}
+    .shop-menu {max-width:48rem;padding-left:.6rem}
+    .shop-group {border-bottom:1px solid var(--paper-faint)}
+    .shop-group summary {display:flex;gap:.75rem;padding:.9rem 0;font:700 1.17rem/1.3 var(--sans)}
+    .shop-group summary::after {color:var(--pink)}
+    .shop-group small {display:block;margin-top:.22rem;font:400 .88rem/1.4 var(--sans);color:var(--paper-dim)}
+    .shop-group > a {display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:46px;padding:.6rem .5rem .6rem .85rem;border-left:2px solid var(--paper-faint);font:500 1rem/1.35 var(--sans)}
+    .shop-group > a::after {content:"↗";color:var(--paper-dim)}
+    .shop-group > a:hover,.shop-group > a:focus-visible {background:var(--paper-faint);border-color:var(--pink)}
+    .shop-group .shop-group {margin-left:.85rem}
+    .shop-group .shop-group summary {font-size:1rem}
+    #archive .collection-card span {display:block;padding:.7rem;font:500 .94rem/1.35 var(--sans)}
+    #archive .collection-card a {height:100%}
+    .sample-controls {display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+    .sample-controls button {font:600 .9rem var(--sans);color:inherit;background:transparent;border:1px solid var(--paper-dim);border-radius:2rem;min-height:44px;padding:.6rem 1rem;cursor:pointer}
+    .menu-designer {display:inline-block;padding:.55em 0;text-decoration:underline;text-underline-offset:.2em;line-height:1.35}
     .menu-about {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--paper-faint)}
     .menu-about .menu-nav-item {border-bottom:0}
     .menu-designer {font-size:.88rem;white-space:nowrap}
-    .menu-bags a{display:block;min-height:44px}.menu-nav-list a:focus-visible,.menu-products summary:focus-visible {outline:2px solid var(--pink);outline-offset:3px}
+    .menu-nav-list a:focus-visible,.menu-products summary:focus-visible {outline:2px solid var(--pink);outline-offset:3px}
     #portfolio,#academy {scroll-margin-top:6rem}
     .browse-section {padding:clamp(1.75rem,4vw,3rem) 0}
     .browse-section .container {border-top:1px solid var(--paper-faint);padding-top:clamp(1rem,3vw,2rem)}
@@ -432,8 +440,6 @@
     @media(max-width:560px) {
       .menu-overlay .menu-nav-title {font-size:clamp(1.6rem,7.8vw,2.25rem)}
       .menu-overlay .menu-nav-list {gap:.32rem}
-      .menu-product-groups {gap:.9rem 1rem}
-      .menu-product-groups section:first-child {grid-column:1/-1}
     }
 
     .menu-overlay-foot {
@@ -1227,7 +1233,7 @@
 <script>try { document.documentElement.dataset.theme = localStorage.getItem("adoness-editorial-theme") === "light" ? "light" : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }</script>
   <link rel="stylesheet" href="motion-editorial/themes.css">
   <script defer src="motion-editorial/preferences.js"></script>
-<meta property="og:title" content="Adoness Designs | Fabric Art Gallery"><meta property="og:description" content="Browse selected hand-painted fabric works."><meta property="og:image" content="https://raw.githubusercontent.com/Big-debs/Adoness-Design-Prev/main/media/share/index.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Adoness Designs | Fabric Art Gallery"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://raw.githubusercontent.com/Big-debs/Adoness-Design-Prev/main/media/share/index.jpg"><link rel="icon" type="image/png" href="/media/brand/adoness-icon.png" sizes="64x64"><link rel="stylesheet" href="style.css?v=916eee62ed"><script src="/gallery.js?v=430f9a34cb" defer></script><script src="/editorial.js?v=header-nav-1" defer></script><style>
+<meta property="og:title" content="Adoness Designs | Fabric Art Gallery"><meta property="og:description" content="Browse selected hand-painted fabric works."><meta property="og:image" content="https://raw.githubusercontent.com/Big-debs/Adoness-Design-Prev/main/media/share/index.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Adoness Designs | Fabric Art Gallery"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://raw.githubusercontent.com/Big-debs/Adoness-Design-Prev/main/media/share/index.jpg"><link rel="icon" type="image/png" href="/media/brand/adoness-icon.png" sizes="64x64"><link rel="stylesheet" href="style.css?v=916eee62ed"><script src="/gallery.js?v=430f9a34cb" defer></script><script src="/editorial.js?v=shop-menu-2" defer></script><style>
 
 /* Header shortcuts stay visible without opening the full menu. */
 .hud-header:has(.hud-nav){background:var(--bg);border-bottom:1px solid var(--paper-faint)}
@@ -1317,23 +1323,55 @@
       <a href="#index" class="menu-nav-item" data-menu-link><span class="menu-nav-title">Home</span></a>
       <details class="menu-products">
         <summary class="menu-nav-item"><span class="menu-nav-title">Products</span></summary>
-        <div class="menu-product-groups">
-          <section aria-labelledby="menu-fashion"><h2 id="menu-fashion">Fashion</h2>
-            <div class="menu-bags"><h3>Bags</h3><a href="/collections/iya-alaje/">Ìyá Alájé 2: Mixi Tote Bag Collection <span aria-hidden="true">↗</span></a><a href="/collections/iya-alaje-maxi/">Ìyá Alájé Maxi Tote Bag Collection <span aria-hidden="true">↗</span></a><a href="/collections/judah/">Judah Collection <span aria-hidden="true">↗</span></a><a href="/collections/sisimi/">SISÍMÍ’ Bag Collection <span aria-hidden="true">↗</span></a><a href="/products/bags/">More bags <span aria-hidden="true">↗</span></a></div>
-            <p><a href="/products/clothing/">Clothing</a> · Jewellart <span>(not listed yet)</span></p><p>Shoes <span>(coming soon)</span></p>
-          </section>
-          <section aria-labelledby="menu-homewares"><h2 id="menu-homewares">Fabric Homewares</h2><p>Coming soon</p></section>
-          <section aria-labelledby="menu-gifts"><h2 id="menu-gifts">Gifts &amp; Souvenirs</h2>
-            <ul class="menu-product-lines">
-              <li><a href="/products/phone-pouches/">Phone Pouches</a></li>
-              <li>Wallets</li>
-              <li>Journals and notepads</li>
-              <li>Pencil cases</li>
-              <li>Make-up bags</li>
-            </ul>
-            <p>Other gifts coming soon</p>
-          </section>
-          <section aria-labelledby="menu-art"><h2 id="menu-art">Wall Art &amp; Home Décor</h2><p>Not listed yet</p></section>
+        <div class="shop-menu">
+          <details class="shop-group" name="departments">
+            <summary><span>Clothing<small>Jumpsuits, dresses, bubu &amp; menswear</small></span></summary>
+            <a href="/products/clothing/">View all clothing</a>
+            <a href="/products/joy-girl-jumpsuit/" data-sample="clothing" data-photo="/media/products/joy-girl-jumpsuit-1.webp">Joy Girl Jumpsuit</a>
+            <a href="/products/ziesta-jumpsuit/" data-sample="clothing" data-photo="/media/products/ziesta-jumpsuit-1.webp">ZIESTA Jumpsuit</a>
+            <a href="/products/transition-bubu/" data-sample="clothing" data-photo="/media/products/transition-bubu-1.webp">Transition Bubu</a>
+            <a href="/products/redemption-shirt-dress/" data-sample="clothing" data-photo="/media/products/redemption-shirt-dress-1.webp">Redemption Shirt Dress</a>
+            <a href="/products/mens-wear/" data-sample="clothing" data-photo="/media/products/mens-wear-1.webp">Men’s Wear</a>
+            <a href="/products/oge-ibile/" data-sample="clothing" data-photo="/media/products/oge-ibile-1.webp">OGE ÌBÍLÈ</a>
+            <a href="/products/the-victory/" data-sample="clothing" data-photo="/media/products/the-victory-1.webp">The VICTORY</a>
+          </details>
+          <details class="shop-group" name="departments">
+            <summary><span>Bags<small>Painted collections, totes &amp; clutches</small></span></summary>
+            <a href="/collections/iya-alaje/" data-sample="collection" data-photo="/media/catalogue/mixi-2-front.webp">Ìyá Alájé · Mixi totes</a>
+            <a href="/collections/iya-alaje-maxi/" data-sample="collection" data-photo="/media/maxi/01-front.webp">Ìyá Alájé · Maxi totes</a>
+            <a href="/collections/judah/" data-sample="collection" data-photo="/media/judah/view-1.jpg">Judah · Denim bags</a>
+            <a href="/collections/sisimi/" data-sample="collection" data-photo="/media/sisimi/view-1.jpg">SISÍMÍ’ · Mini bags</a>
+            <a href="/products/bags/">Browse all other bags</a>
+            <a href="/products/woman-africana-mixi/" data-sample="bag" data-photo="/media/products/woman-africana-mixi-1.webp">Woman Africana · Mixi</a>
+            <a href="/products/blossom-black/" data-sample="bag" data-photo="/media/products/blossom-black-1.webp">Blossom · Black</a>
+            <a href="/products/blossom-pink/" data-sample="bag" data-photo="/media/products/blossom-pink-1.webp">Blossom · Pink</a>
+            <a href="/products/pink-africana-mini-midi/" data-sample="bag" data-photo="/media/products/pink-africana-mini-midi-1.webp">Pink Africana · Mini / Midi</a>
+            <a href="/products/danfo-lagos-bus-mini-midi-mixi/" data-sample="bag" data-photo="/media/products/danfo-lagos-bus-mini-midi-mixi-1.webp">Danfo Lagos Bus · Mini / Midi / Mixi</a>
+          <details class="shop-group">
+            <summary>Transition totes</summary>
+            <a href="/products/transition-tote-baby-blue-black/" data-sample="bag" data-photo="/media/products/transition-tote-baby-blue-black-1.webp">Transition Tote · Baby Blue &amp; Black</a>
+            <a href="/products/transition-tote-beige-black/" data-sample="bag" data-photo="/media/products/transition-tote-beige-black-1.webp">Transition Tote · Beige &amp; Black</a>
+            <a href="/products/round-transition-tote-black-red/" data-sample="bag" data-photo="/media/products/round-transition-tote-black-red-1.webp">Round Transition Tote · Black &amp; Red</a>
+            <a href="/products/transition-tote-blue-brown/" data-sample="bag" data-photo="/media/products/transition-tote-blue-brown-1.webp">Transition Tote · Blue &amp; Brown</a>
+            <a href="/products/round-transition-tote-beige-black/" data-sample="bag" data-photo="/media/products/round-transition-tote-beige-black-1.webp">Round Transition Tote · Beige &amp; Black</a>
+            <a href="/products/round-transition-tote-cream-orange/" data-sample="bag" data-photo="/media/products/round-transition-tote-cream-orange-1.webp">Round Transition Tote · Cream &amp; Orange</a>
+          </details>
+          <details class="shop-group">
+            <summary>Sensation clutches</summary>
+            <a href="/products/sensation-green-mini/" data-sample="bag" data-photo="/media/products/sensation-green-mini-1.webp">Sensation · Green Mini</a>
+            <a href="/products/sensation-green-mixi/" data-sample="bag" data-photo="/media/products/sensation-green-mixi-1.webp">Sensation · Green Mixi</a>
+            <a href="/products/sensation-purple-oversized/" data-sample="bag" data-photo="/media/products/sensation-purple-oversized-1.webp">Sensation · Purple Oversized</a>
+            <a href="/products/sensation-purple-midi/" data-sample="bag" data-photo="/media/products/sensation-purple-midi-1.webp">Sensation · Purple Midi</a>
+            <a href="/products/sensation-pink-mixi/" data-sample="bag" data-photo="/media/products/sensation-pink-mixi-1.webp">Sensation · Pink Mixi</a>
+            <a href="/products/sensation-pink-maxi/" data-sample="bag" data-photo="/media/products/sensation-pink-maxi-1.webp">Sensation · Pink Maxi</a>
+          </details>
+          </details>
+          <details class="shop-group" name="departments">
+            <summary><span>Gifts &amp; Souvenirs<small>Hand-painted phone pouches</small></span></summary>
+            <a href="/products/phone-pouches/">View all phone pouches</a>
+            <a href="/products/envelope-phone-pouches/" data-sample="gift" data-photo="/media/products/envelope-phone-pouches-1.webp">Envelope Phone Pouches</a>
+            <a href="/products/standard-phone-pouches/" data-sample="gift" data-photo="/media/products/standard-phone-pouches-1.webp">Phone Pouches</a>
+          </details>
         </div>
       </details>
       <a href="#craft" class="menu-nav-item" data-menu-link><span class="menu-nav-title">Fabric Makeover</span></a>
@@ -1419,7 +1457,11 @@
     <a class="home-reviews-link" href="https://www.google.com/maps/place/?q=place_id%3AChIJLzLd8RqTOxARzfS61Si__PM">Read all reviews on Google</a>
   </div>
 </section>
-<section class="collection" id="archive"><div class="container"><p class="index-tag">THE COLLECTION</p><h2>Selected works</h2><div class="collection-grid"><article class="collection-card" data-editorial-reveal><a href="/gallery/design-13/" aria-label="View Ìyá Alájé, In stock"><img src="/media/catalogue/design-13-0.webp" width="814" height="1056" alt="Woman carrying fruit and a child on a pale blue bag" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/design-15/" aria-label="View Design 15, In stock"><img src="/media/catalogue/design-15-0.webp" width="814" height="1056" alt="A cook surrounded by pots and food" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/design-16/" aria-label="View Design 16, In stock"><img src="/media/catalogue/design-16-0.webp" width="814" height="1056" alt="A painted street with a figure dressed in red" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/design-18/" aria-label="View Design 18, Availability on request"><img src="/media/catalogue/design-18-0.webp" width="814" height="1056" alt="Hair-braiding scene painted on the front" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/design-11/" aria-label="View Design 11, Available"><img src="/media/catalogue/design-11-0.webp" width="814" height="1056" alt="Portrait with a gold headwrap and pink flowers" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/design-12/" aria-label="View Design 12, Sold"><img src="/media/catalogue/design-12-0.webp" width="814" height="1056" alt="Portrait on speckled blue with a curved wooden handle" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/spiral-tote/" aria-label="View Transitions, Availability on request"><img src="/media/catalogue/spiral-tote-0.webp" width="1080" height="1080" alt="Transitions tote standing upright" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/pastel-clasp-bag/" aria-label="View Pastel clasp bag, Availability on request"><img src="/media/catalogue/pastel-clasp-bag-0.webp" width="1080" height="1080" alt="Gathered fabric and gold-tone clasp" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/pink-handled-map-bags/" aria-label="View Pink-handled map bags, Availability on request"><img src="/media/catalogue/pink-handled-map-bags-0.webp" width="1063" height="1080" alt="Group of painted map bags with pink handles" loading="lazy" ></a></article></div></div></section>
+<section class="collection" id="archive"><div class="container"><p class="index-tag">THE COLLECTION</p><h2>Selected works</h2>
+<div class="sample-controls">
+  <button hidden id="shuffleWorks" type="button">Shuffle selection</button>
+  <button hidden id="pauseWorks" type="button">Pause rotation</button>
+</div><div class="collection-grid"><article class="collection-card" data-editorial-reveal><a href="/gallery/design-13/" aria-label="View Ìyá Alájé, In stock"><img src="/media/catalogue/design-13-0.webp" width="814" height="1056" alt="Woman carrying fruit and a child on a pale blue bag" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/design-15/" aria-label="View Design 15, In stock"><img src="/media/catalogue/design-15-0.webp" width="814" height="1056" alt="A cook surrounded by pots and food" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/design-16/" aria-label="View Design 16, In stock"><img src="/media/catalogue/design-16-0.webp" width="814" height="1056" alt="A painted street with a figure dressed in red" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/design-18/" aria-label="View Design 18, Availability on request"><img src="/media/catalogue/design-18-0.webp" width="814" height="1056" alt="Hair-braiding scene painted on the front" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/design-11/" aria-label="View Design 11, Available"><img src="/media/catalogue/design-11-0.webp" width="814" height="1056" alt="Portrait with a gold headwrap and pink flowers" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/design-12/" aria-label="View Design 12, Sold"><img src="/media/catalogue/design-12-0.webp" width="814" height="1056" alt="Portrait on speckled blue with a curved wooden handle" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/spiral-tote/" aria-label="View Transitions, Availability on request"><img src="/media/catalogue/spiral-tote-0.webp" width="1080" height="1080" alt="Transitions tote standing upright" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/pastel-clasp-bag/" aria-label="View Pastel clasp bag, Availability on request"><img src="/media/catalogue/pastel-clasp-bag-0.webp" width="1080" height="1080" alt="Gathered fabric and gold-tone clasp" loading="lazy" ></a></article><article class="collection-card" data-editorial-reveal><a href="/gallery/pink-handled-map-bags/" aria-label="View Pink-handled map bags, Availability on request"><img src="/media/catalogue/pink-handled-map-bags-0.webp" width="1063" height="1080" alt="Group of painted map bags with pink handles" loading="lazy" ></a></article></div></div></section>
     <section class="browse-section" id="portfolio" aria-labelledby="portfolio-heading">
       <div class="container">
         <span class="index-tag">PAST &amp; COMMISSIONED WORK</span>

@@ -9,6 +9,7 @@
       if (menu.open) return;
       if (products) products.open = showProducts;
       menu.showModal();
+      menu.scrollTop = 0;
       open.setAttribute('aria-expanded', 'true');
       productsLink?.setAttribute('aria-expanded', 'true');
       root.classList.add('gallery-menu-open');
@@ -42,6 +43,62 @@
   }
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const grid = document.querySelector('#archive .collection-grid');
+  const shuffle = document.querySelector('#shuffleWorks');
+  const pause = document.querySelector('#pauseWorks');
+  if (grid && shuffle && pause) {
+    const groups = ['clothing', 'collection', 'gift', 'bag'].map(kind =>
+      [...document.querySelectorAll('[data-sample="' + kind + '"]')]
+    );
+    const pick = list => list[Math.floor(Math.random() * list.length)];
+    function refresh(initial = false) {
+      const previous = new Set(initial ? [] : [...grid.querySelectorAll('a')].map(link => link.href));
+      const pools = groups.map(group => group.filter(link => !previous.has(link.href)));
+      const chosen = pools.map(pick);
+      chosen.push(pick(pools[0].filter(link => !chosen.includes(link))));
+      chosen.push(pick(pools[3].filter(link => !chosen.includes(link))));
+      const cards = [];
+      while (chosen.length) {
+        const link = chosen.splice(Math.floor(Math.random() * chosen.length), 1)[0];
+        const article = document.createElement('article');
+        article.className = 'collection-card';
+        const anchor = document.createElement('a');
+        anchor.href = link.href;
+        const image = new Image();
+        image.loading = 'lazy';
+        image.alt = '';
+        image.src = link.dataset.photo;
+        const label = document.createElement('span');
+        label.textContent = link.textContent;
+        anchor.append(image, label);
+        article.append(anchor);
+        cards.push(article);
+      }
+      grid.replaceChildren(...cards);
+    }
+    let paused = reduce.matches;
+    let timer;
+    let visible = false;
+    function schedule() {
+      clearTimeout(timer);
+      pause.textContent = paused ? 'Resume rotation' : 'Pause rotation';
+      if (paused || !visible || document.hidden) return;
+      timer = setTimeout(() => {
+        if (!grid.matches(':hover, :focus-within')) refresh();
+        schedule();
+      }, 15000);
+    }
+    refresh(true);
+    shuffle.hidden = pause.hidden = false;
+    shuffle.addEventListener('click', () => { refresh(); schedule(); });
+    pause.addEventListener('click', () => { paused = !paused; schedule(); });
+    reduce.addEventListener('change', () => { paused = reduce.matches; schedule(); });
+    document.addEventListener('visibilitychange', schedule);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }).observe(grid);
+  }
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const cursor = document.querySelector('#customCursor');
   const label = document.querySelector('#cursorLabel');

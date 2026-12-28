@@ -1612,7 +1612,7 @@ dialog.menu-overlay :is(a,button),dialog.gallery-entrance button { cursor:pointe
 .home-reviews-link:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
 .home-reviews + .collection{padding-top:clamp(2.6rem,5vw,4.75rem)}
 @media(max-width:560px){.home-reviews-inner{flex-direction:column;align-items:flex-start;gap:.35rem}}
-</style><style>img[data-photo-url]{visibility:hidden}</style><noscript><style>img[data-photo-url]{display:none!important}</style></noscript></head>
+</style><style>img[data-photo-url]{visibility:hidden}</style><noscript><style>img[data-photo-url]{display:none!important}</style></noscript><link rel="stylesheet" href="/catalogue-view.css"><script defer src="/catalogue-view.js"></script></head>
 <body>
   <dialog id="galleryEntrance" class="gallery-entrance" aria-labelledby="entranceTitle" hidden>
     <div class="entrance-film" aria-hidden="true"></div>
@@ -1832,7 +1832,7 @@ dialog.menu-overlay :is(a,button),dialog.gallery-entrance button { cursor:pointe
         </div>
         <div class="makeover-case">
           <figure>
-            <a href="/media/makeover/floral-dress.jpg" aria-label="Open the full-size before and after photo">
+            <a id="view-1" data-view-src="/media/makeover/floral-dress.jpg" href="#view-1" aria-label="Open the full-size before and after photo">
               <picture><source media="(max-width: 700px)" data-set="/media/makeover/floral-dress-mobile.jpg">
                 <img style="aspect-ratio:1170/1170" loading="lazy" data-photo-url="/media/makeover/floral-dress.jpg" width="1170" height="1170" decoding="async" fetchpriority="low" alt="The burgundy dress before painting on the left and covered in hand-painted flowers on the right">
               </picture><noscript><picture><source media="(max-width: 700px)" srcset="/media/makeover/floral-dress-mobile.jpg">
